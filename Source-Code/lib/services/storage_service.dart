@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/constants/app_constants.dart';
 
@@ -6,25 +6,34 @@ class StorageService {
   Future<SharedPreferences> get _prefs async => SharedPreferences.getInstance();
 
   Future<Map<String, dynamic>?> loadState() async {
-    final prefs = await _prefs;
-    final raw = prefs.getString(AppConstants.storageKey);
-    if (raw == null || raw.isEmpty) return null;
     try {
+      final prefs = await _prefs;
+      final raw = prefs.getString(AppConstants.storageKey);
+      if (raw == null || raw.isEmpty) return null;
       final decoded = jsonDecode(raw);
       if (decoded is Map<String, dynamic>) return decoded;
-      return Map<String, dynamic>.from(decoded as Map);
+      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+      return null;
     } catch (_) {
       return null;
     }
   }
 
-  Future<void> saveState(Map<String, dynamic> state) async {
-    final prefs = await _prefs;
-    await prefs.setString(AppConstants.storageKey, jsonEncode(state));
+  Future<bool> saveState(Map<String, dynamic> state) async {
+    try {
+      final prefs = await _prefs;
+      return await prefs.setString(AppConstants.storageKey, jsonEncode(state));
+    } catch (_) {
+      return false;
+    }
   }
 
-  Future<void> clear() async {
-    final prefs = await _prefs;
-    await prefs.remove(AppConstants.storageKey);
+  Future<bool> clear() async {
+    try {
+      final prefs = await _prefs;
+      return await prefs.remove(AppConstants.storageKey);
+    } catch (_) {
+      return false;
+    }
   }
 }

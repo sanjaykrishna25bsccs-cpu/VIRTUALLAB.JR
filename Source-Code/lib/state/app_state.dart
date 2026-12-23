@@ -1,4 +1,4 @@
-﻿import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart';
 import '../data/experiment_data.dart';
 import '../models/experiment.dart';
 import '../models/notebook_entry.dart';
@@ -10,12 +10,14 @@ class AppState extends ChangeNotifier {
 
   final StorageService _storage;
   bool _loaded = false;
+  String? _lastError;
   final Set<String> _completedExperimentIds = {};
   final List<NotebookEntry> _notebookEntries = [];
   final List<QuizResult> _quizResults = [];
   final Map<String, dynamic> _flags = {};
 
   bool get isLoaded => _loaded;
+  String? get lastError => _lastError;
   List<NotebookEntry> get notebookEntries => List.unmodifiable(_notebookEntries);
   List<QuizResult> get quizResults => List.unmodifiable(_quizResults);
   Map<String, dynamic> get flags => Map.unmodifiable(_flags);
@@ -33,56 +35,100 @@ class AppState extends ChangeNotifier {
   }
 
   int get completedExperimentsCount => _completedExperimentIds.length;
+  int get inProgressExperimentsCount => experiments
+      .where((e) => e.status == ExperimentStatus.inProgress)
+      .length;
   int get totalExperimentsCount => ExperimentData.experiments.length;
   double get progressPercent =>
       totalExperimentsCount == 0 ? 0 : completedExperimentsCount / totalExperimentsCount;
 
   QuizResult? get latestQuizResult => _quizResults.isEmpty ? null : _quizResults.last;
 
-  Future<void> load() async {
-    final data = await _storage.loadState();
-    if (data != null) {
-      _completedExperimentIds
-        ..clear()
-        ..addAll(((data['completedExperimentIds'] as List<dynamic>?) ?? []).map((e) => e.toString()));
-      _notebookEntries
-        ..clear()
-        ..addAll(((data['notebookEntries'] as List<dynamic>?) ?? [])
-            .whereType<Map>()
-            .map((e) => NotebookEntry.fromJson(Map<String, dynamic>.from(e))));
-      _quizResults
-        ..clear()
-        ..addAll(((data['quizResults'] as List<dynamic>?) ?? [])
-            .whereType<Map>()
-            .map((e) => QuizResult.fromJson(Map<String, dynamic>.from(e))));
-      _flags
-        ..clear()
-        ..addAll(Map<String, dynamic>.from((data['flags'] as Map?) ?? {}));
+  QuizResult? get bestQuizResult {
+    if (_quizResults.isEmpty) return null;
+    QuizResult best = _quizResults.first;
+    for (final result in _quizResults.skip(1)) {
+      if (result.percent > best.percent) {
+        best = result;
+      }
     }
-    _loaded = true;
+    return best;
+  }
+
+  double get averageQuizPercent {
+    if (_quizResults.isEmpty) return 0;
+    final sum = _quizResults.fold<double>(0, (acc, r) => acc + r.percent);
+    return sum / _quizResults.length;
+  }
+
+  void clearError() {
+    if (_lastError == null) return;
+    _lastError = null;
     notifyListeners();
   }
 
-  Future<void> _save() async {
-    await _storage.saveState({
+  Future<void> load() async {
+    try {
+      final data = await _storage.loadState();
+      if (data != null) {
+        _completedExperimentIds
+          ..clear()
+          ..addAll(
+            ((data['completedExperimentIds'] as List<dynamic>?) ?? [])
+                .map((e) => e.toString()),
+          );
+        _notebookEntries
+          ..clear()
+          ..addAll(
+            ((data['notebookEntries'] as List<dynamic>?) ?? [])
+                .whereType<Map>()
+                .map((e) => NotebookEntry.fromJson(Map<String, dynamic>.from(e))),
+          );
+        _quizResults
+          ..clear()
+          ..addAll(
+            ((data['quizResults'] as List<dynamic>?) ?? [])
+                .whereType<Map>()
+                .map((e) => QuizResult.fromJson(Map<String, dynamic>.from(e))),
+          );
+        _flags
+          ..clear()
+          ..addAll(Map<String, dynamic>.from((data['flags'] as Map?) ?? {}));
+      }
+      _lastError = null;
+    } catch (_) {
+      _lastError = 'Could not load saved data. Starting fresh.';
+    } finally {
+      _loaded = true;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> _save() async {
+    final ok = await _storage.saveState({
       'completedExperimentIds': _completedExperimentIds.toList(),
       'notebookEntries': _notebookEntries.map((e) => e.toJson()).toList(),
       'quizResults': _quizResults.map((e) => e.toJson()).toList(),
       'flags': _flags,
     });
+    _lastError = ok ? null : 'Could not save progress on this device.';
+    return ok;
   }
 
   Future<void> markExperimentStarted(String id) async {
+    if (_flags['started_$id'] == true) return;
     _flags['started_$id'] = true;
     await _save();
     notifyListeners();
   }
 
-  Future<void> markExperimentCompleted(String id) async {
-    _completedExperimentIds.add(id);
+  /// Returns `true` if the experiment transitioned to completed for the first time.
+  Future<bool> markExperimentCompleted(String id) async {
+    final isNew = _completedExperimentIds.add(id);
     _flags['started_$id'] = true;
     await _save();
     notifyListeners();
+    return isNew;
   }
 
   Future<void> setFlag(String key, dynamic value) async {
@@ -120,6 +166,16 @@ class AppState extends ChangeNotifier {
   Future<void> addQuizResult(QuizResult result) async {
     _quizResults.add(result);
     await _save();
+    notifyListeners();
+  }
+
+  Future<void> resetAllProgress() async {
+    _completedExperimentIds.clear();
+    _notebookEntries.clear();
+    _quizResults.clear();
+    _flags.clear();
+    _lastError = null;
+    await _storage.clear();
     notifyListeners();
   }
 }
