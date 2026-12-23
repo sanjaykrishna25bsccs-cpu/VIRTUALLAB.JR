@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="description" content="VirtualLab Jr. — An interactive, offline-first virtual science laboratory for school students covering electrical circuits, chemistry reactions, plant growth, digital lab notebook, and science quizzes." />
+  <meta name="application-name" content="VirtualLab Jr." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VirtualLab" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <title>VirtualLab Jr. — Interactive Virtual Science Laboratory</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icons/icon-192.png" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/experiments.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- 1. Splash Screen -->
+  <div id="splash-screen" class="splash-screen" role="dialog" aria-label="Loading VirtualLab Jr.">
+    <div class="splash-orbs" aria-hidden="true">
+      <div class="splash-orb splash-orb-1"></div>
+      <div class="splash-orb splash-orb-2"></div>
+      <div class="splash-orb splash-orb-3"></div>
+    </div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <img src="./assets/icons/icon-192.png" alt="VirtualLab Jr. Logo" />
+      </div>
+      <h1 class="splash-title">VirtualLab Jr.</h1>
+      <p class="splash-subtitle">Explore. Experiment. Learn Science Safely.</p>
+      <div class="splash-loader" aria-hidden="true">
+        <div class="splash-loader-bar"></div>
+      </div>
+      <button type="button" id="splash-skip-btn" class="splash-skip">Enter Lab →</button>
+    </div>
+  </div>
+
+  <!-- Welcome / First-Run Onboarding Screen -->
+  <div id="welcome-screen" class="welcome-screen hidden" role="dialog" aria-modal="true" aria-label="Welcome to VirtualLab Jr."></div>
+
+  <!-- Responsive Application Shell -->
+  <div class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar-nav" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <img src="./assets/icons/icon-96.png" alt="VirtualLab Jr. icon" />
+        <div>
+          <strong>VirtualLab Jr.</strong>
+          <span>Virtual Science Lab</span>
+        </div>
+      </div>
+
+      <div class="sidebar-group-label">Overview</div>
+      <button type="button" class="sidebar-link active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        Dashboard
+      </button>
+      <button type="button" class="sidebar-link" data-nav="experiments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.75 3h10.5A2 2 0 0 0 19 18l-5-9V3"/></svg>
+        Experiments
+      </button>
+
+      <div class="sidebar-group-label">Simulators</div>
+      <button type="button" class="sidebar-link" data-nav="circuit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
+        Circuit Lab
+      </button>
+      <button type="button" class="sidebar-link" data-nav="chemistry">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31L4.69 18.2A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.71-2.8L14 9.31V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+        Chemistry Lab
+      </button>
+      <button type="button" class="sidebar-link" data-nav="plant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12"/><path d="M12 12C12 7 16 3 21 3c0 5-4 9-9 9Z"/><path d="M12 14C12 9 8 6 3 6c0 5 4 8 9 8Z"/></svg>
+        Plant Growth
+      </button>
+
+      <div class="sidebar-group-label">Learning Tools</div>
+      <button type="button" class="sidebar-link" data-nav="notebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Lab Notebook
+      </button>
+      <button type="button" class="sidebar-link" data-nav="quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        Science Quiz
+      </button>
+      <button type="button" class="sidebar-link" data-nav="progress">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+        My Progress
+      </button>
+      <button type="button" class="sidebar-link" data-nav="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        About App
+      </button>
+
+      <div class="sidebar-footer">
+        <strong>Offline-First PWA</strong><br />
+        Data saved securely on your device using IndexedDB.
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="app-content-col">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="topbar-back-btn" class="icon-btn back-btn hidden" aria-label="Go back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="topbar-brand">
+            <img src="./assets/icons/icon-72.png" alt="VirtualLab Jr." />
+            <div class="topbar-title-group">
+              <div class="topbar-title" id="topbar-title">VirtualLab Jr.</div>
+              <span class="topbar-subtitle" id="topbar-subtitle">Interactive Science Lab</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="status-pill" id="network-status-pill" aria-live="polite">
+            <span class="status-dot"></span>
+            <span class="status-text" id="network-status-text">Online</span>
+          </span>
+          <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light/dark theme" aria-label="Toggle dark theme">
+            <svg id="theme-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-nav="about" title="About VirtualLab Jr." aria-label="About application">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Screens Container (Screens 2–10) -->
+      <main class="app-main">
+        <section id="screen-home" class="screen active" data-screen="home" aria-label="Home Dashboard"></section>
+        <section id="screen-experiments" class="screen" data-screen="experiments" aria-label="Experiments Screen"></section>
+        <section id="screen-circuit" class="screen" data-screen="circuit" aria-label="Electrical Circuit Simulator"></section>
+        <section id="screen-chemistry" class="screen" data-screen="chemistry" aria-label="Chemistry Experiments"></section>
+        <section id="screen-plant" class="screen" data-screen="plant" aria-label="Plant Growth Simulator"></section>
+        <section id="screen-notebook" class="screen" data-screen="notebook" aria-label="Digital Lab Notebook"></section>
+        <section id="screen-quiz" class="screen" data-screen="quiz" aria-label="Quiz Screen"></section>
+        <section id="screen-progress" class="screen" data-screen="progress" aria-label="Student Progress Screen"></section>
+        <section id="screen-about" class="screen" data-screen="about" aria-label="About Application Screen"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Bottom navigation">
+      <button type="button" class="bottom-nav-item active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="experiments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.75 3h10.5A2 2 0 0 0 19 18l-5-9V3"/></svg>
+        <span>Labs</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="notebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Notebook</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span>Quiz</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="progress">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+        <span>Progress</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modular JavaScript (ES6+) -->
+  <script src="./js/database.js"></script>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/circuit.js"></script>
+  <script src="./js/chemistry.js"></script>
+  <script src="./js/plant.js"></script>
+  <script src="./js/notebook.js"></script>
+  <script src="./js/quiz.js"></script>
+  <script src="./js/progress.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

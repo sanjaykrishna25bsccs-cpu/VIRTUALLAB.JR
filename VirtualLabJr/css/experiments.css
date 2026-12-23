@@ -1,0 +1,468 @@
+/* VirtualLab Jr. — Interactive Simulators (Circuit, Chemistry, Plant) */
+
+.lab-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.lab-intro h1 {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+}
+
+.lab-intro p {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  color: var(--vl-text-secondary);
+}
+
+.lab-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.sim-stage {
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-radius-xl);
+  padding: 16px;
+  box-shadow: var(--vl-shadow-sm);
+}
+
+.sim-svg-wrap {
+  width: 100%;
+  border-radius: var(--vl-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--vl-border);
+  background: #f0f6ff;
+  position: relative;
+}
+
+[data-theme="dark"] .sim-svg-wrap {
+  background: #0e172a;
+}
+
+.sim-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sim-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--vl-radius-md);
+  background: var(--vl-surface-2);
+  border: 1px solid var(--vl-border);
+}
+
+.sim-meters {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--vl-font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Electrical Circuit Simulator */
+.circuit-node {
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.circuit-node:hover {
+  filter: brightness(1.06);
+}
+
+.electron-dot {
+  animation: electronPulse 1s linear infinite;
+}
+
+@keyframes electronPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.65; }
+}
+
+.wire-flow {
+  stroke-dasharray: 10 14;
+  animation: wireCurrent 0.9s linear infinite;
+}
+
+@keyframes wireCurrent {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.bulb-glow-anim {
+  animation: bulbGlow 1.8s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes bulbGlow {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+.component-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.comp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: var(--vl-radius-md);
+  border: 1.5px solid var(--vl-border);
+  background: var(--vl-surface-2);
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: all var(--vl-trans);
+}
+
+.comp-btn.connected {
+  border-color: var(--vl-success);
+  background: var(--vl-success-soft);
+}
+
+.comp-state {
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: var(--vl-radius-full);
+  background: var(--vl-border);
+  color: var(--vl-text-secondary);
+}
+
+.comp-btn.connected .comp-state {
+  background: var(--vl-success);
+  color: #fff;
+}
+
+.switch-toggle-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px 16px;
+  border-radius: var(--vl-radius-md);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--vl-surface-2);
+  border: 2px solid var(--vl-border-strong);
+  transition: all var(--vl-trans);
+}
+
+.switch-toggle-btn.is-on {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.32);
+}
+
+/* Chemistry Experiments */
+.chem-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chem-tab {
+  padding: 11px 8px;
+  border-radius: var(--vl-radius-md);
+  border: 1.5px solid var(--vl-border);
+  background: var(--vl-surface);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all var(--vl-trans);
+}
+
+.chem-tab span {
+  display: block;
+  font-size: 1.35rem;
+  margin-bottom: 3px;
+}
+
+.chem-tab.active {
+  background: var(--vl-grad-chem);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.material-btn {
+  padding: 11px 10px;
+  border-radius: var(--vl-radius-md);
+  border: 1.5px solid var(--vl-border);
+  background: var(--vl-surface-2);
+  font-weight: 700;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  transition: all var(--vl-trans);
+}
+
+.material-btn.selected {
+  border-color: var(--vl-purple);
+  background: var(--vl-purple-soft);
+}
+
+.material-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.bubble-rise {
+  animation: bubbleRise 1.6s ease-in infinite;
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+  80% { opacity: 0.95; }
+  100% { transform: translateY(-95px) scale(1.25); opacity: 0; }
+}
+
+.foam-puff {
+  animation: foamGrow 1.2s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes foamGrow {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.06) translateY(-4px); }
+}
+
+.drop-fall {
+  animation: dropFall 0.9s ease-in infinite;
+}
+
+@keyframes dropFall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(72px); opacity: 0.3; }
+}
+
+.ph-scale-bar {
+  height: 18px;
+  border-radius: var(--vl-radius-full);
+  background: linear-gradient(90deg, #ef4444 0%, #f97316 18%, #facc15 35%, #22c55e 50%, #06b6d4 68%, #3b82f6 82%, #7c3aed 100%);
+  position: relative;
+  margin: 12px 0 6px;
+  border: 1px solid var(--vl-border);
+}
+
+.ph-pointer {
+  position: absolute;
+  top: -5px;
+  width: 10px;
+  height: 28px;
+  background: var(--vl-text);
+  border: 2px solid #fff;
+  border-radius: 4px;
+  transform: translateX(-50%);
+  transition: left 0.55s var(--vl-ease);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ph-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--vl-text-muted);
+}
+
+.safety-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--vl-text-secondary);
+}
+
+.safety-list li {
+  margin-bottom: 4px;
+}
+
+/* Plant Growth Simulator */
+.slider-group {
+  margin-bottom: 14px;
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.slider-value {
+  font-family: var(--vl-font-mono);
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--vl-surface-2);
+  border: 1px solid var(--vl-border);
+}
+
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--vl-radius-full);
+  background: var(--vl-border);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].lab-slider.water {
+  background: linear-gradient(90deg, #e2e8f0, #38bdf8, #2563eb);
+}
+
+input[type="range"].lab-slider.sun {
+  background: linear-gradient(90deg, #94a3b8, #fde047, #f59e0b);
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--vl-indigo);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--vl-indigo);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+}
+
+.rain-drop {
+  animation: rainFall 0.9s linear infinite;
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-10px); opacity: 0.95; }
+  100% { transform: translateY(115px); opacity: 0; }
+}
+
+.sun-spin {
+  transform-origin: 332px 58px;
+  animation: slowSpin 16s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.plant-sway {
+  transform-origin: 200px 236px;
+  animation: plantSway 4s ease-in-out infinite;
+}
+
+@keyframes plantSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.o2-float {
+  animation: o2Float 2.6s ease-out infinite;
+}
+
+@keyframes o2Float {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-48px); opacity: 0; }
+}
+
+.stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.stage-pill {
+  padding: 5px 10px;
+  border-radius: var(--vl-radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--vl-surface-2);
+  border: 1px solid var(--vl-border);
+  color: var(--vl-text-muted);
+}
+
+.stage-pill.reached {
+  background: var(--vl-success-soft);
+  color: #047857;
+  border-color: var(--vl-success);
+}
+
+.stage-pill.current {
+  background: var(--vl-grad-bio);
+  color: #fff;
+  border-color: transparent;
+}
+
+.equation-box {
+  font-family: var(--vl-font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: var(--vl-radius-md);
+  background: var(--vl-surface-2);
+  border: 1px solid var(--vl-border);
+  color: var(--vl-indigo);
+  text-align: center;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+[data-theme="dark"] .equation-box {
+  color: #a5b4fc;
+}

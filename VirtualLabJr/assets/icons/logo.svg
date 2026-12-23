@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="VirtualLab Jr. Logo">
+  <defs>
+    <linearGradient id="vlBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="52%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="vlLiquid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="vlLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#vlBg)"/>
+  <!-- Orbital electrical ring -->
+  <ellipse cx="64" cy="68" rx="44" ry="18" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round" transform="rotate(-18 64 68)" opacity="0.95"/>
+  <!-- Sprout leaf -->
+  <path d="M38 78 C22 72 19 56 26 48 C37 50 44 63 38 78 Z" fill="url(#vlLeaf)"/>
+  <path d="M37 76 Q31 64 27 52" fill="none" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <!-- Flask body -->
+  <path d="M51 30 L77 30 L74 36 L74 52 L93 87 C96 93 92 101 84 101 L44 101 C36 101 32 93 35 87 L54 52 L54 36 Z" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Flask liquid -->
+  <path d="M47 71 L81 71 L89 87 C91 91 88 95 83 95 L45 95 C40 95 37 91 39 87 Z" fill="url(#vlLiquid)"/>
+  <!-- Glass highlight -->
+  <path d="M58 38 L58 53 L43 85" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <!-- Flask rim -->
+  <rect x="47" y="25" width="34" height="7" rx="3.5" fill="#FFFFFF"/>
+  <!-- Bubbles -->
+  <circle cx="56" cy="83" r="4.5" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="71" cy="86" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="64" cy="63" r="3.5" fill="#22D3EE"/>
+  <circle cx="70" cy="54" r="2.4" fill="#A5F3FC"/>
+  <!-- Lightning bolt accent on orbit -->
+  <path d="M100 44 L92 56 L98 56 L94 67 L105 53 L99 53 Z" fill="#FDE047"/>
+  <!-- Sparkles -->
+  <path d="M29 31 L31 37 L37 39 L31 41 L29 47 L27 41 L21 39 L27 37 Z" fill="#E0F2FE"/>
+  <circle cx="98" cy="88" r="3" fill="#E0F2FE" opacity="0.9"/>
+</svg>

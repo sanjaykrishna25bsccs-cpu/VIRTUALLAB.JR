@@ -1,0 +1,7 @@
+.netlify
+node_modules
+.DS_Store
+Thumbs.db
+apk/pwabuilder-package/signing.keystore
+apk/pwabuilder-package/signing-key-info.txt
+apk/pwabuilder-android-package.zip

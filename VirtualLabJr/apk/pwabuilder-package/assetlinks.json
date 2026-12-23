@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.virtuallabjr.pwa",
+        "sha256_cert_fingerprints": ["BA:88:5F:F3:70:13:59:1D:ED:5D:96:49:BC:6A:F7:27:7C:0B:23:FD:69:FA:93:75:9D:3F:42:6F:2F:9E:05:F8"]
+      }
+    }]
